@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Organizer 2.0 - Interactive Simulator</title>
+<meta name="description" content="Interactive simulator of a Python file organizer CLI: dry run, SHA-256 duplicate detection, collision renaming and undo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash" role="status" aria-live="polite">
+  <div class="splash-box">
+    <h1 class="mono">organizer<span>.py</span></h1>
+    <ul id="splash-steps" class="mono">
+      <li>Mounting Virtual File System...</li>
+      <li>Loading SHA-256 &amp; Extension Rules...</li>
+      <li>Ready.</li>
+    </ul>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <header class="top">
+    <div>
+      <h1>File Organizer 2.0</h1>
+      <p class="muted">Try the Python CLI in your browser: a virtual <span class="mono">~/Downloads</span> folder, nothing real is touched.</p>
+    </div>
+    <a class="link" href="https://github.com/abdullaharif-ds/synent-task5-fileorganizer-abdullaharif" target="_blank" rel="noopener">View on GitHub</a>
+  </header>
+
+  <section class="stats" aria-label="Run statistics">
+    <div class="stat"><b id="s-scanned">0</b><span>Total scanned</span></div>
+    <div class="stat ok"><b id="s-moved">0</b><span>Moved</span></div>
+    <div class="stat warn"><b id="s-dups">0</b><span>Duplicates isolated</span></div>
+    <div class="stat"><b id="s-skipped">0</b><span>Skipped</span></div>
+    <div class="stat bad"><b id="s-errors">0</b><span>Errors</span></div>
+  </section>
+
+  <section class="toolbar">
+    <button id="btn-dry" class="btn">Dry run (preview)</button>
+    <button id="btn-run" class="btn primary">Run organizer</button>
+    <button id="btn-undo" class="btn">Undo last run</button>
+    <button id="btn-reset" class="btn ghost">Reset folder</button>
+    <label class="check"><input type="checkbox" id="opt-date"> <span class="mono">--by-date</span></label>
+    <label class="check"><input type="checkbox" id="opt-skip"> <span class="mono">--skip-duplicates</span></label>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2 class="mono">~/Downloads</h2>
+      <div id="tree" class="tree"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="term" role="tab">Terminal</button>
+        <button class="tab" data-tab="manifest" role="tab">History</button>
+        <button class="tab" data-tab="organizer.py" role="tab">organizer.py</button>
+        <button class="tab" data-tab="config.json" role="tab">config.json</button>
+      </div>
+      <div id="pane-term" class="pane"><div id="term" class="term mono"></div></div>
+      <div id="pane-manifest" class="pane" hidden><pre class="code mono" id="manifest">{ "version": 1, "moves": [] }</pre></div>
+      <div id="pane-src" class="pane" hidden>
+        <div class="srcbar"><span class="muted mono" id="src-name"></span><button id="btn-copy" class="btn small">Copy</button></div>
+        <pre class="code mono" id="src"></pre>
+      </div>
+    </section>
+  </div>
+
+  <section class="card forge">
+    <form id="form-file" class="row">
+      <label for="in-file">Create a file</label>
+      <input id="in-file" class="mono" placeholder="notes.sql" autocomplete="off" required>
+      <button class="btn small">Add file</button>
+    </form>
+    <form id="form-rule" class="row">
+      <label for="in-ext">Add a rule</label>
+      <input id="in-ext" class="mono narrow" placeholder=".psd" autocomplete="off" required>
+      <input id="in-cat" class="mono" placeholder="Images" autocomplete="off" required>
+      <button class="btn small">Add rule</button>
+    </form>
+    <p id="form-msg" class="muted" role="status"></p>
+    <div id="rules" class="chips"></div>
+  </section>
+
+  <footer>Abdullah Arif &mdash; Synent Technologies Python Internship</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
